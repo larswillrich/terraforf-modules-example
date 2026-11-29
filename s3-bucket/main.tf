@@ -3,7 +3,7 @@ provider "aws" {
 }
 
 resource "aws_s3_bucket" "bucket" {
-  bucket = "${var.organization}-${var.organizationUnit}-${var.stage}-123980123890982348263487"
+  bucket = "${var.organization}-${var.organizationUnit}-${var.stage}-${var.bucket_suffix}"
   acl    = "private"
 
   tags = {
