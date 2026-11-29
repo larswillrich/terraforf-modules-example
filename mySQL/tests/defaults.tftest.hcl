@@ -14,7 +14,7 @@ run "defaults_match_original_configuration" {
   }
 
   assert {
-    condition     = aws_db_instance.default.name == "mydb" && aws_db_instance.default.username == "foo"
+    condition     = aws_db_instance.default.db_name == "mydb" && aws_db_instance.default.username == "foo"
     error_message = "Default database name and username should be unchanged."
   }
 }

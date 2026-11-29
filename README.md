@@ -55,7 +55,7 @@ production-ready module library.
 - An AWS account and credentials that Terraform can use (for example via
   `aws configure`, environment variables or an AWS SSO profile). Only needed for
   `plan` and `apply`; `validate` and `terraform test` run without AWS access.
-- AWS provider `~> 5.0` (downloaded automatically by `terraform init`)
+- AWS provider `~> 6.74` (downloaded automatically by `terraform init`)
 
 ## Usage
 
@@ -193,9 +193,9 @@ providers of each module and for the GitHub Actions used in the workflow.
 - The RDS engine version `5.7` and the parameter group `default.mysql5.7` are
   end-of-life on Amazon RDS. Upgrade to a supported MySQL version before using
   this module for anything real.
-- The S3 `acl` argument is deprecated in recent AWS provider versions. It still
-  works with `~> 5.0`, but a bucket-policy or `aws_s3_bucket_acl` resource is the
-  current approach.
+- The S3 `acl` argument is deprecated in the AWS provider `~> 6.74`. It is still
+  accepted and only produces a deprecation warning; the `aws_s3_bucket_acl`
+  resource is the current approach.
 - The EKS example references subnets through variables and does not create a
   VPC, IAM node group or kubeconfig setup. It shows only the control plane.
 - No Terraform state backend is configured; state is stored locally in each
