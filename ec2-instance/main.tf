@@ -1,12 +1,12 @@
 provider "aws" {
-  region = "us-west-2"
+  region = var.region
 }
 
 resource "aws_instance" "web" {
-  ami           = "ami-05bb35a4114ec471e"
-  instance_type = "t2.micro"
+  ami           = var.ami_id
+  instance_type = var.instance_type
 
   tags = {
-    Name = "for my workload"
+    Name = var.name
   }
 }

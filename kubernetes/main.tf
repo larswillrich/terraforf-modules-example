@@ -1,9 +1,9 @@
 provider "aws" {
-  region = "us-west-2"
+  region = var.region
 }
 
 resource "aws_eks_cluster" "example" {
-  name     = "example"
+  name     = var.cluster_name
   role_arn = aws_iam_role.example.arn
 
   vpc_config {
@@ -19,7 +19,7 @@ resource "aws_eks_cluster" "example" {
 }
 
 resource "aws_iam_role" "example" {
-  name = "eks-cluster-example"
+  name = "eks-cluster-${var.cluster_name}"
 
   assume_role_policy = <<POLICY
 {
